@@ -1,0 +1,34 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name Form</title>
+    <style>
+        body {
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial;
+            background-color: rgb(162, 255, 190);
+        }
+    </style>
+</head>
+<body>
+    <h2>Name Form</h2>
+    <form onsubmit="showName(); return false;">
+        First name: <input type="text" id="firstName" >
+        Last name: <input type="text" id="lastName" >
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="greeting"></p>
+
+    <script>
+        function showName() {
+            let first = document.getElementById("firstName").value;
+            let last = document.getElementById("lastName").value;
+            document.getElementById("greeting").innerHTML = "Hello, " + first + " " + last;
+        }
+    </script>
+</body>
+</html>
+

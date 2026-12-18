@@ -1,0 +1,32 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read a Link</title>
+    <style>
+        body {
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial;
+            background-color: rgb(162, 255, 190);
+        }
+        button{
+            padding: 10px;
+            margin: 15px;
+        }
+       
+    </style>
+</head>
+<body>
+     <h2>Read a Link</h2>
+    <a id="Link" href="https://act.edu.et/">Visit our college </a>
+    <button onclick="showHref()">Show href</button>
+    <p id="result"></p>
+    <script>
+        function showHref() {
+            let link = document.getElementById("Link").href;
+            document.getElementById("result").innerHTML = link;
+        }
+    </script>
+</body>
+</html>

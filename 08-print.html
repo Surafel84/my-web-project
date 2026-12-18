@@ -1,0 +1,31 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print Page</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background-color: rgb(162, 255, 190);
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Print Page</h2>
+    <p>Some text to print ...</p>
+    <button onclick="printPage()">Print this page</button>
+    <script>
+        function printPage() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
+
+

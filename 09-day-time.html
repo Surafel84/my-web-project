@@ -1,0 +1,45 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day and Time</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background-color: rgb(162, 255, 190);
+        }
+    </style>
+</head>
+<body>
+    <h2>Day and Time</h2>
+    <p id="day"></p>
+    <p id="time"></p>
+
+    <script>
+        function showDateTime() {
+            let date = new Date();
+            let days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+            let day = days[date.getDay()];
+            let hour = date.getHours();
+            let minute = date.getMinutes();
+            let second = date.getSeconds();
+            let ampm = hour >= 12 ? "PM" : "AM";
+
+            hour = hour % 12;
+            if (hour == 0) {
+                hour = 12;
+            }
+            document.getElementById("day").innerHTML = "<b>Today is: </b>" + day + ".";
+            document.getElementById("time").innerHTML = "<b>Current time is: </b>" + hour + " " + ampm +" : " + 
+            minute + " : " + second;
+
+        }
+        showDateTime();
+        setInterval(showDateTime, 1000);
+    </script>
+</body>
+</html>
+
+

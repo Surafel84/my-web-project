@@ -1,0 +1,118 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        button {
+            width: 50px;
+            height: 40px;
+            margin: 3px;
+            font-size: 18px;
+        }
+        body{
+            background-color: rgb(162, 255, 190);
+        }
+        #display {
+            width: 220px;
+            height: 35px;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Simple Calculator</h2>
+    <input type="text" id="display" value="0" readonly>
+    <br>
+
+    <button onclick="clearDisplay()">C</button>
+    <button onclick="deleteLast()">⌫</button>
+    <button onclick="add('%')">%</button>
+    <button onclick="add('/')">/</button>
+
+    <br>
+
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button onclick="add('*')">*</button>
+
+    <br>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button onclick="add('-')">-</button>
+
+    <br>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button onclick="add('+')">+</button>
+
+    <br>
+
+    <button onclick="add('0')">0</button>
+    <button onclick="add('.')">.</button>
+    <button onclick="calculate()">=</button>
+
+    <script>
+
+        function add(value) {
+            let display = document.getElementById("display");
+            if (display.value == "0" || display.value == "Error") {
+                display.value = value;
+            } else {
+                display.value += value;
+            }
+        }
+        function calculate() {
+            let display = document.getElementById("display");
+            let expression = display.value;
+            let numbers = expression.split(/[+\-*/%]/);
+            let a = Number(numbers[0]);
+            let b = Number(numbers[1]);
+            let operator = expression.match(/[+\-*/%]/);
+            if (numbers.length != 2 || !operator) {
+                display.value = "Error";
+                return;
+            }
+            let result;
+            if (operator[0] == "+") {
+                result = a + b;
+            }
+            else if (operator[0] == "-") {
+                result = a - b;
+            }
+            else if (operator[0] == "*") {
+                result = a * b;
+            }
+            else if (operator[0] == "/") {
+                result = a / b;
+            }
+            else if (operator[0] == "%") {
+                result = a % b;
+            }
+
+            if (b == 0 && (operator[0] == "/" || operator[0] == "%")) {
+                display.value = "Error";
+            } else {
+                display.value = result;
+            }
+        }
+        function clearDisplay() {
+            document.getElementById("display").value = "0";
+        }
+        function deleteLast() {
+            let display = document.getElementById("display");
+            display.value = display.value.slice(0, -1);
+            if (display.value == "") {
+                display.value = "0";
+            }
+        }
+    </script>
+
+</body>
+</html>
